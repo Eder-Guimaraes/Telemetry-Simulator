@@ -1,10 +1,21 @@
-#include "Telemetry.h"
-#include <stdlib.h>
+#include "../include/Telemetry.h"
+#include <stdio.h>
 
-void printTelemetry(struct SensorData data) {
+void printTelemetryHeader(void)
+{
     printf("=============================\n");
     printf("   Telemetry Simulator\n");
     printf("=============================\n\n");
+
+    printf("pH: \n");
+    printf("Conductivity: \n");
+    printf("Temperature: \n");
+    printf("Water Level: \n");
+}
+
+void updateTelemetry(struct SensorData data)
+{
+    printf("\033[4A"); // sobe 4 linhas
 
     printf("pH: %.2f pH\n", data.ph);
     printf("Conductivity: %.2f uS/cm\n", data.condut);
@@ -13,7 +24,7 @@ void printTelemetry(struct SensorData data) {
     printf("Water Level: ");
 
     if(data.waterLevel)
-        printf("HIGH\n");
+        printf("HIGH - Tem Agua\n");
     else
-        printf("LOW\n");
+        printf("LOW - Sem Agua\n");
 }

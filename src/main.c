@@ -1,18 +1,18 @@
-#include <Arduino.h>
+#include "Telemetry.h"
+#include "Sensor.h"
 
-// put function declarations here:
-int myFunction(int, int);
+int main(void)
+{
+    printTelemetryHeader();
 
-void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
-}
+    while(1)
+    {
+        struct SensorData data = readSensors();
 
-void loop() {
-  // put your main code here, to run repeatedly:
-}
+        updateTelemetry(data);
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+        sleep(1);
+    }
+
+    return 0;
 }
